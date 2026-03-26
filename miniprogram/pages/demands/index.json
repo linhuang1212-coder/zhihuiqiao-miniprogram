@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我的需求",
+  "usingComponents": {
+    "demand-card": "../../components/demand-card/index",
+    "empty-state": "../../components/empty-state/index"
+  }
+}

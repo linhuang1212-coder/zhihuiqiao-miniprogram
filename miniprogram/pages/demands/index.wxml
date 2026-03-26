@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="section-title">我的需求</view>
+
+  <view wx:if="{{loading}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:elif="{{demands.length > 0}}">
+    <demand-card
+      wx:for="{{demands}}"
+      wx:key="id"
+      demand="{{item}}"
+      bindtap="onDemandTap"
+      data-id="{{item.id}}"
+    />
+  </block>
+
+  <empty-state
+    wx:else
+    text="暂无需求记录"
+    buttonText="发布需求"
+    buttonUrl="/pages/postDemand/index"
+  />
+</view>

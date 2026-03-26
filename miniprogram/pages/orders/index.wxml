@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="section-title">我的订单</view>
+
+  <view wx:if="{{loading}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:elif="{{orders.length > 0}}">
+    <order-card
+      wx:for="{{orders}}"
+      wx:key="id"
+      order="{{item}}"
+      bindtap="onOrderTap"
+      data-id="{{item.id}}"
+    />
+  </block>
+
+  <empty-state
+    wx:else
+    text="暂无订单记录"
+  />
+</view>

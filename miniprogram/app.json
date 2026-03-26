@@ -1,0 +1,62 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/teachers/index",
+    "pages/postDemand/index",
+    "pages/orders/index",
+    "pages/profile/index",
+    "pages/login/index",
+    "pages/register/index",
+    "pages/teacherDetail/index",
+    "pages/packages/index",
+    "pages/demands/index"
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4F46E5",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/teachers/index",
+        "text": "找老师",
+        "iconPath": "images/tab-teacher.png",
+        "selectedIconPath": "images/tab-teacher-active.png"
+      },
+      {
+        "pagePath": "pages/postDemand/index",
+        "text": "发需求",
+        "iconPath": "images/tab-demand.png",
+        "selectedIconPath": "images/tab-demand-active.png"
+      },
+      {
+        "pagePath": "pages/orders/index",
+        "text": "订单",
+        "iconPath": "images/tab-order.png",
+        "selectedIconPath": "images/tab-order-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarBackgroundColor": "#4F46E5",
+    "navigationBarTitleText": "智慧桥",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F5F5F5",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

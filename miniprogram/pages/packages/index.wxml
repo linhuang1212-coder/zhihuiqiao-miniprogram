@@ -1,0 +1,101 @@
+<view class="container">
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <block wx:else>
+
+    <!-- Page Header -->
+    <view class="page-header">
+      <text class="section-title" style="margin-bottom:8rpx">解锁套餐</text>
+      <text class="section-subtitle" style="margin-bottom:0">购买套餐解锁老师完整资料</text>
+    </view>
+
+    <!-- Package Cards -->
+    <view class="pkg-grid">
+      <view
+        class="pkg-card card {{index === 1 ? 'pkg-recommended' : ''}}"
+        wx:for="{{packages}}"
+        wx:key="id"
+      >
+        <view wx:if="{{index === 1}}" class="recommend-badge">推荐</view>
+
+        <view class="pkg-name">{{item.name}}</view>
+        <view class="pkg-desc">{{item.description}}</view>
+
+        <view class="pkg-price">{{item.priceText}}</view>
+
+        <view class="pkg-details">
+          <view class="pkg-detail-item">
+            <text class="pkg-detail-label">解锁次数</text>
+            <text class="pkg-detail-value">{{item.unlockText}}</text>
+          </view>
+          <view class="pkg-detail-item">
+            <text class="pkg-detail-label">有效期</text>
+            <text class="pkg-detail-value">{{item.durationText}}</text>
+          </view>
+        </view>
+
+        <button class="btn btn-primary btn-block btn-buy" data-id="{{item.id}}" bindtap="handleBuy">
+          立即购买
+        </button>
+      </view>
+    </view>
+
+    <!-- Purchase Records -->
+    <view class="section mt-lg">
+      <text class="section-title">我的购买记录</text>
+
+      <view wx:if="{{hasPending}}" class="pending-warning">
+        <text class="pending-warning-text">有待确认的订单，请等待管理员确认</text>
+      </view>
+
+      <block wx:if="{{purchases.length > 0}}">
+        <view class="purchase-item card" wx:for="{{purchases}}" wx:key="id">
+          <view class="flex justify-between items-center">
+            <view class="purchase-main">
+              <text class="purchase-order">{{item.orderNo}}</text>
+              <text class="purchase-amount">{{item.amountText}}</text>
+              <text class="purchase-date">{{item.dateText}}</text>
+            </view>
+            <view class="purchase-status">
+              <status-badge status="{{item.status}}" />
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <view wx:else class="empty-tip">
+        <text class="text-gray text-sm">暂无购买记录</text>
+      </view>
+    </view>
+
+  </block>
+
+  <!-- Payment Dialog -->
+  <view wx:if="{{showPayDialog}}" class="dialog-overlay" bindtap="closePayDialog">
+    <view class="dialog-content" catchtap="">
+      <view class="dialog-title">扫码支付</view>
+      <view class="dialog-body">
+        <view class="dialog-text">
+          请使用微信扫描管理员提供的收款码进行转账。
+        </view>
+        <view class="dialog-text mt-md">
+          转账时请在备注中填写以下编号，以便管理员确认您的订单：
+        </view>
+        <view class="transfer-note">
+          <text class="transfer-note-text">ZHQ-{{currentPurchaseId}}</text>
+        </view>
+        <view class="dialog-text text-sm text-gray mt-md">
+          转账完成后，管理员将在确认收款后为您开通套餐。
+        </view>
+      </view>
+      <button class="btn btn-primary btn-block mt-lg" bindtap="closePayDialog">
+        我已完成转账
+      </button>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,9 @@
+<view class="empty-state">
+  <view class="empty-icon">📭</view>
+  <text class="empty-text">{{text}}</text>
+  <button
+    wx:if="{{buttonText}}"
+    class="btn btn-primary btn-small empty-btn"
+    bindtap="handleAction"
+  >{{buttonText}}</button>
+</view>

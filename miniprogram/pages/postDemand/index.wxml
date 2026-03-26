@@ -1,0 +1,143 @@
+<view class="container">
+
+  <!-- Form Card -->
+  <view class="card form-card">
+
+    <!-- Section: Child Info -->
+    <view class="form-section">
+      <view class="form-section-title">孩子信息</view>
+
+      <view class="form-group">
+        <text class="form-label">年龄<text class="required">*</text></text>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="请输入孩子年龄(1-18)"
+          value="{{childAge}}"
+          bindinput="onAgeInput"
+        />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">性别</text>
+        <picker range="{{genderOptions}}" value="{{genderIndex}}" bindchange="onGenderChange">
+          <view class="form-picker">
+            <text wx:if="{{genderIndex >= 0}}">{{genderOptions[genderIndex]}}</text>
+            <text wx:else class="placeholder">请选择性别</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- Section: Service Requirements -->
+    <view class="form-section">
+      <view class="form-section-title">服务需求</view>
+
+      <view class="form-group">
+        <text class="form-label">服务类别<text class="required">*</text></text>
+        <picker range="{{SERVICE_CATEGORIES}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+          <view class="form-picker">
+            <text wx:if="{{categoryIndex >= 0}}">{{SERVICE_CATEGORIES[categoryIndex]}}</text>
+            <text wx:else class="placeholder">请选择服务类别</text>
+            <text class="arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">具体科目/项目</text>
+        <input
+          class="form-input"
+          placeholder="如：钢琴、篮球、数学等"
+          value="{{specificService}}"
+          bindinput="onSpecificServiceInput"
+        />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">服务方式<text class="required">*</text></text>
+        <radio-group bindchange="onServiceTypeChange" class="radio-group">
+          <label
+            class="radio-option {{serviceType === item.value ? 'radio-option-active' : ''}}"
+            wx:for="{{serviceTypes}}"
+            wx:key="value"
+          >
+            <radio value="{{item.value}}" checked="{{serviceType === item.value}}" color="#4F46E5" />
+            <text>{{item.label}}</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">服务地点</text>
+        <input
+          class="form-input"
+          placeholder="请输入服务地点"
+          value="{{location}}"
+          bindinput="onLocationInput"
+        />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">可用时间</text>
+        <view class="time-tags">
+          <view
+            class="time-tag {{selectedTimes.indexOf(item) > -1 ? 'time-tag-active' : ''}}"
+            wx:for="{{TIME_OPTIONS}}"
+            wx:key="*this"
+            data-time="{{item}}"
+            bindtap="onTimeToggle"
+          >
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">预算范围（元/小时）</text>
+        <view class="budget-row">
+          <input
+            class="form-input budget-input"
+            type="number"
+            placeholder="最低"
+            value="{{budgetMin}}"
+            bindinput="onBudgetMinInput"
+          />
+          <text class="budget-separator">—</text>
+          <input
+            class="form-input budget-input"
+            type="number"
+            placeholder="最高"
+            value="{{budgetMax}}"
+            bindinput="onBudgetMaxInput"
+          />
+        </view>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">特殊要求</text>
+        <textarea
+          class="form-textarea"
+          placeholder="请描述您的特殊要求，如老师性别、教学经验等"
+          value="{{specialRequirements}}"
+          bindinput="onRequirementsInput"
+          maxlength="500"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- Action Buttons -->
+  <view class="action-buttons">
+    <button class="btn btn-primary btn-block {{submitting ? 'btn-disabled' : ''}}" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '发布需求'}}
+    </button>
+    <button class="btn btn-secondary btn-block mt-md" bindtap="onCancel">
+      取消
+    </button>
+  </view>
+
+</view>

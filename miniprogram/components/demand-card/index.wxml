@@ -1,0 +1,25 @@
+<view class="card demand-card" bindtap="handleTap">
+  <!-- Header: Title + Status -->
+  <view class="flex items-center justify-between mb-sm">
+    <text class="card-title">{{title}}</text>
+    <status-badge status="{{demand.status}}" type="demand" />
+  </view>
+
+  <!-- Tags -->
+  <view class="flex flex-wrap mb-sm">
+    <text wx:if="{{demand.child_age}}" class="tag tag-primary">{{demand.child_age}}岁</text>
+    <text wx:if="{{serviceTypeLabel}}" class="tag tag-success">{{serviceTypeLabel}}</text>
+    <text wx:if="{{demand.location}}" class="tag tag-gray">📍 {{demand.location}}</text>
+  </view>
+
+  <!-- Budget -->
+  <view class="flex items-center mb-sm">
+    <text class="text-sm text-gray">预算：</text>
+    <text class="budget-value">{{budget}}</text>
+  </view>
+
+  <!-- Footer: Created Date -->
+  <view class="card-footer">
+    <text class="text-sm text-gray">{{createdDate}}</text>
+  </view>
+</view>

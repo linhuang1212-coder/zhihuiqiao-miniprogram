@@ -1,0 +1,93 @@
+.form-card {
+  padding: 32rpx;
+}
+
+/* Form Section */
+.form-section {
+  margin-bottom: 8rpx;
+}
+
+.form-section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 28rpx;
+  padding-left: 16rpx;
+  border-left: 6rpx solid #4F46E5;
+}
+
+/* Radio Group */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 24rpx;
+  background: #F9FAFB;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #374151;
+  transition: all 0.2s;
+}
+
+.radio-option-active {
+  background: #EEF2FF;
+  border-color: #4F46E5;
+  color: #4F46E5;
+}
+
+/* Time Tags */
+.time-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.time-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  padding: 0 24rpx;
+  background: #F9FAFB;
+  border: 2rpx solid #E5E7EB;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  color: #374151;
+  transition: all 0.2s;
+}
+
+.time-tag-active {
+  background: #EEF2FF;
+  border-color: #4F46E5;
+  color: #4F46E5;
+  font-weight: 500;
+}
+
+/* Budget Row */
+.budget-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.budget-input {
+  flex: 1;
+}
+
+.budget-separator {
+  color: #9CA3AF;
+  font-size: 28rpx;
+  flex-shrink: 0;
+}
+
+/* Action Buttons */
+.action-buttons {
+  padding: 16rpx 0 48rpx;
+}

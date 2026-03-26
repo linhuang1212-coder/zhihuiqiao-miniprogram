@@ -1,0 +1,31 @@
+<view class="card order-card" bindtap="handleTap">
+  <!-- Header: Order Number -->
+  <view class="flex items-center justify-between mb-sm">
+    <text class="order-id">订单 #{{orderId}}</text>
+    <view class="flex items-center gap-sm">
+      <status-badge status="{{order.status}}" type="order" />
+      <status-badge wx:if="{{order.payment_status}}" status="{{order.payment_status}}" type="payment" />
+    </view>
+  </view>
+
+  <!-- Info Rows -->
+  <view class="info-grid">
+    <view class="info-row" wx:if="{{serviceDate}}">
+      <text class="info-label">服务日期</text>
+      <text class="info-value">{{serviceDate}}</text>
+    </view>
+    <view class="info-row" wx:if="{{duration || totalAmount}}">
+      <text class="info-label">时长 / 费用</text>
+      <text class="info-value">
+        <text wx:if="{{duration}}">{{duration}}</text>
+        <text wx:if="{{duration && totalAmount}}"> · </text>
+        <text wx:if="{{totalAmount}}" class="amount">{{totalAmount}}</text>
+      </text>
+    </view>
+  </view>
+
+  <!-- Footer -->
+  <view class="card-footer">
+    <text class="text-sm text-gray">{{createdDate}}</text>
+  </view>
+</view>

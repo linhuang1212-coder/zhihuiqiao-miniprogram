@@ -1,0 +1,133 @@
+<view class="container">
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <block wx:else>
+
+    <!-- Welcome Header -->
+    <view class="welcome-header card">
+      <view class="welcome-text">
+        <text class="welcome-name">你好，{{userName}}</text>
+        <text class="welcome-sub">欢迎使用智慧桥</text>
+      </view>
+    </view>
+
+    <!-- Stats Grid -->
+    <view class="stats-grid">
+      <view class="stat-card card">
+        <text class="stat-number text-success">{{stats.openDemands}}</text>
+        <text class="stat-label">招募中需求</text>
+      </view>
+      <view class="stat-card card">
+        <text class="stat-number text-warning">{{stats.activeOrders}}</text>
+        <text class="stat-label">进行中订单</text>
+      </view>
+      <view class="stat-card card">
+        <text class="stat-number text-primary">{{stats.completedOrders}}</text>
+        <text class="stat-label">已完成订单</text>
+      </view>
+      <view class="stat-card card">
+        <text class="stat-number text-dark">{{stats.totalDemands}}</text>
+        <text class="stat-label">总需求数</text>
+      </view>
+      <view class="stat-card card">
+        <text class="stat-number text-primary">{{stats.totalUnlocked}}</text>
+        <text class="stat-label">已解锁老师</text>
+      </view>
+      <view class="stat-card card">
+        <text class="stat-number text-warning">{{stats.remainingUnlocks}}</text>
+        <text class="stat-label">剩余额度</text>
+      </view>
+    </view>
+
+    <!-- Quick Actions -->
+    <view class="quick-actions card">
+      <view class="action-item" bindtap="onPostDemand">
+        <view class="action-icon icon-demand">+</view>
+        <text class="action-text">发布新需求</text>
+      </view>
+      <view class="action-item" bindtap="onBrowseTeachers">
+        <view class="action-icon icon-teacher">👤</view>
+        <text class="action-text">浏览老师</text>
+      </view>
+      <view class="action-item" bindtap="onBuyPackage">
+        <view class="action-icon icon-package">🎁</view>
+        <text class="action-text">购买套餐</text>
+      </view>
+      <view class="action-item" bindtap="onViewOrders">
+        <view class="action-icon icon-order">📋</view>
+        <text class="action-text">查看订单</text>
+      </view>
+    </view>
+
+    <!-- Recent Demands -->
+    <view class="section">
+      <view class="flex justify-between items-center mb-md">
+        <text class="section-title" style="margin-bottom:0">最近需求</text>
+        <text class="text-primary text-sm" bindtap="onViewAllDemands">查看全部 ></text>
+      </view>
+
+      <block wx:if="{{recentDemands.length > 0}}">
+        <view
+          class="list-item card"
+          wx:for="{{recentDemands}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onDemandTap"
+        >
+          <view class="flex justify-between items-center">
+            <view class="list-item-main">
+              <text class="list-item-title">{{item.category}}</text>
+              <text class="list-item-desc">{{item.service}}</text>
+            </view>
+            <view class="list-item-right">
+              <status-badge status="{{item.status}}" />
+              <text class="list-item-date">{{item.date}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <view wx:else class="empty-tip">
+        <text class="text-gray text-sm">暂无需求，去发布一个吧</text>
+      </view>
+    </view>
+
+    <!-- Recent Orders -->
+    <view class="section">
+      <view class="flex justify-between items-center mb-md">
+        <text class="section-title" style="margin-bottom:0">最近订单</text>
+        <text class="text-primary text-sm" bindtap="onViewOrders">查看全部 ></text>
+      </view>
+
+      <block wx:if="{{recentOrders.length > 0}}">
+        <view
+          class="list-item card"
+          wx:for="{{recentOrders}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onOrderTap"
+        >
+          <view class="flex justify-between items-center">
+            <view class="list-item-main">
+              <text class="list-item-title">{{item.orderNo}}</text>
+              <text class="list-item-desc">{{item.date}} · {{item.amount}}</text>
+            </view>
+            <view class="list-item-right">
+              <status-badge status="{{item.status}}" />
+            </view>
+          </view>
+        </view>
+      </block>
+
+      <view wx:else class="empty-tip">
+        <text class="text-gray text-sm">暂无订单</text>
+      </view>
+    </view>
+
+  </block>
+
+</view>

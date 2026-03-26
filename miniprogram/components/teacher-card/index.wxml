@@ -1,0 +1,54 @@
+<view class="card teacher-card" bindtap="handleTap">
+  <view class="flex">
+    <!-- Avatar -->
+    <view wx:if="{{teacher.isUnlocked}}" class="avatar">
+      <text class="avatar-text">{{nameChar}}</text>
+    </view>
+    <view wx:else class="lock-icon">
+      <text>🔒</text>
+    </view>
+
+    <!-- Info -->
+    <view class="teacher-info flex-1">
+      <!-- Name + Badges -->
+      <view class="flex items-center flex-wrap mb-sm">
+        <text class="teacher-name">{{teacher.name || '未知'}}</text>
+        <text wx:if="{{teacher.profile.verified}}" class="badge badge-verified">已认证</text>
+        <text wx:if="{{teacher.isUnlocked}}" class="badge badge-unlocked">已解锁</text>
+      </view>
+
+      <!-- Education -->
+      <view class="teacher-edu text-sm text-gray mb-sm" wx:if="{{teacher.profile.education || teacher.profile.degree}}">
+        <text>{{teacher.profile.education || ''}}</text>
+        <text wx:if="{{teacher.profile.education && teacher.profile.degree}}"> · </text>
+        <text>{{teacher.profile.degree || ''}}</text>
+      </view>
+
+      <!-- Skills Tags -->
+      <view class="flex flex-wrap" wx:if="{{skillsList.length}}">
+        <text
+          wx:for="{{displaySkills}}"
+          wx:key="index"
+          class="tag tag-primary"
+        >{{item}}</text>
+        <text wx:if="{{extraSkillsCount > 0}}" class="tag tag-gray">+{{extraSkillsCount}}</text>
+      </view>
+
+      <!-- Bottom Row -->
+      <view class="teacher-bottom flex items-center flex-wrap">
+        <!-- Rating Stars -->
+        <view class="stars" wx:if="{{teacher.profile.ratingAvg}}">
+          <text
+            wx:for="{{[1,2,3,4,5]}}"
+            wx:key="*this"
+            class="star {{item <= ratingRound ? 'active' : ''}}"
+          >★</text>
+          <text class="rating-num">{{teacher.profile.ratingAvg}}</text>
+        </view>
+        <text wx:if="{{teacher.profile.totalOrders}}" class="text-sm text-gray teacher-meta">{{teacher.profile.totalOrders}}次服务</text>
+        <text wx:if="{{teacher.city}}" class="text-sm text-gray teacher-meta">📍{{teacher.city}}</text>
+        <text wx:if="{{rateText}}" class="rate-text">{{rateText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

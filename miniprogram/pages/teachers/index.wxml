@@ -1,0 +1,54 @@
+<view class="container teachers-page">
+  <!-- Search Bar -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索老师姓名、技能..."
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <text wx:if="{{keyword}}" class="search-clear" bindtap="clearSearch">✕</text>
+    </view>
+  </view>
+
+  <!-- Unlock Status Bar -->
+  <view class="unlock-bar {{unlockStatus.hasActivePackage ? 'unlock-bar-active' : 'unlock-bar-empty'}}" wx:if="{{unlockLoaded}}">
+    <block wx:if="{{unlockStatus.hasActivePackage}}">
+      <text class="unlock-text">
+        剩余解锁次数: {{unlockStatus.remainingUnlocks === -1 ? '无限' : unlockStatus.remainingUnlocks}}
+      </text>
+      <text wx:if="{{unlockStatus.expiresAt}}" class="unlock-expire text-sm">
+        有效期至 {{unlockExpireDate}}
+      </text>
+    </block>
+    <block wx:else>
+      <text class="unlock-text">暂无解锁套餐</text>
+      <text class="unlock-link" bindtap="goPackages">购买套餐 →</text>
+    </block>
+  </view>
+
+  <!-- Teacher List -->
+  <view wx:if="{{filteredTeachers.length}}">
+    <teacher-card
+      wx:for="{{filteredTeachers}}"
+      wx:key="id"
+      teacher="{{item}}"
+      bind:tap="onTeacherTap"
+    />
+  </view>
+
+  <!-- Empty State -->
+  <empty-state
+    wx:if="{{loaded && !filteredTeachers.length}}"
+    text="{{keyword ? '没有找到匹配的老师' : '暂无老师信息'}}"
+  />
+
+  <!-- Loading -->
+  <view wx:if="{{!loaded}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+</view>

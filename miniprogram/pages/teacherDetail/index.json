@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "老师详情",
+  "usingComponents": {
+    "status-badge": "../../components/status-badge/index"
+  }
+}

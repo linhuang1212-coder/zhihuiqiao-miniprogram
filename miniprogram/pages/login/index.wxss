@@ -1,0 +1,39 @@
+.login-page {
+  min-height: 100vh;
+  background: #F5F5F5;
+}
+
+.login-header {
+  background: #4F46E5;
+  padding: 80rpx 40rpx 60rpx;
+  text-align: center;
+  border-radius: 0 0 40rpx 40rpx;
+}
+
+.login-logo {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 4rpx;
+  margin-bottom: 16rpx;
+}
+
+.login-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.login-page .container {
+  margin-top: -20rpx;
+}
+
+.login-page .card {
+  padding: 40rpx 32rpx;
+}
+
+.login-page .section-title {
+  text-align: center;
+  margin-bottom: 32rpx;
+}

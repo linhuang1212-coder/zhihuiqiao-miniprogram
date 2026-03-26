@@ -1,0 +1,12 @@
+.container {
+  padding-top: 32rpx;
+}
+
+.card {
+  padding: 40rpx 32rpx;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 32rpx;
+}

@@ -1,0 +1,211 @@
+.page-header {
+  margin-bottom: 32rpx;
+}
+
+/* Package Grid */
+.pkg-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.pkg-card {
+  position: relative;
+  border: 2rpx solid #E5E7EB;
+  padding: 32rpx;
+  margin-bottom: 0;
+  transition: border-color 0.2s;
+}
+
+.pkg-recommended {
+  border-color: #7C3AED;
+  border-width: 3rpx;
+  box-shadow: 0 4rpx 20rpx rgba(124, 58, 237, 0.12);
+}
+
+.recommend-badge {
+  position: absolute;
+  top: -2rpx;
+  right: 32rpx;
+  background: linear-gradient(135deg, #7C3AED, #4F46E5);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 6rpx 20rpx;
+  border-radius: 0 0 12rpx 12rpx;
+}
+
+.pkg-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 8rpx;
+}
+
+.pkg-desc {
+  font-size: 26rpx;
+  color: #6B7280;
+  margin-bottom: 24rpx;
+  line-height: 1.6;
+}
+
+.pkg-price {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #4F46E5;
+  margin-bottom: 24rpx;
+}
+
+.pkg-details {
+  display: flex;
+  justify-content: space-between;
+  background: #F9FAFB;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.pkg-detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.pkg-detail-label {
+  font-size: 22rpx;
+  color: #9CA3AF;
+  margin-bottom: 6rpx;
+}
+
+.pkg-detail-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #374151;
+}
+
+.btn-buy {
+  margin-top: 8rpx;
+}
+
+/* Pending Warning */
+.pending-warning {
+  background: #FEF3C7;
+  border: 2rpx solid #FDE68A;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.pending-warning-text {
+  font-size: 26rpx;
+  color: #92400E;
+}
+
+/* Purchase Records */
+.purchase-item {
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.purchase-item:last-child {
+  margin-bottom: 0;
+}
+
+.purchase-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.purchase-order {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1F2937;
+  margin-bottom: 4rpx;
+}
+
+.purchase-amount {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4F46E5;
+  margin-bottom: 4rpx;
+}
+
+.purchase-date {
+  font-size: 22rpx;
+  color: #9CA3AF;
+}
+
+.purchase-status {
+  flex-shrink: 0;
+}
+
+/* Payment Dialog */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 48rpx;
+}
+
+.dialog-content {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 32rpx;
+  width: 100%;
+  max-width: 600rpx;
+}
+
+.dialog-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1F2937;
+  text-align: center;
+  margin-bottom: 28rpx;
+}
+
+.dialog-body {
+  margin-bottom: 8rpx;
+}
+
+.dialog-text {
+  font-size: 28rpx;
+  color: #374151;
+  line-height: 1.7;
+}
+
+.transfer-note {
+  background: #EEF2FF;
+  border: 2rpx dashed #4F46E5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  text-align: center;
+  margin-top: 20rpx;
+}
+
+.transfer-note-text {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #4F46E5;
+  letter-spacing: 2rpx;
+}
+
+/* Empty Tip */
+.empty-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+}

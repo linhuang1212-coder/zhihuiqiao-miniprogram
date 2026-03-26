@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "智慧桥",
+  "usingComponents": {
+    "status-badge": "../../components/status-badge/index"
+  }
+}

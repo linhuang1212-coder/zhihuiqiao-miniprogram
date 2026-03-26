@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "解锁套餐",
+  "usingComponents": {
+    "status-badge": "../../components/status-badge/index"
+  }
+}

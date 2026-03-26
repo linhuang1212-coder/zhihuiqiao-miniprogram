@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "找老师",
+  "usingComponents": {
+    "teacher-card": "../../components/teacher-card/index",
+    "empty-state": "../../components/empty-state/index"
+  }
+}

@@ -1,0 +1,149 @@
+<view class="container detail-page" wx:if="{{loaded}}">
+  <!-- Header Card -->
+  <view class="header-card">
+    <view class="header-top flex">
+      <!-- Avatar -->
+      <view wx:if="{{teacher.isUnlocked}}" class="avatar avatar-lg">
+        <text class="avatar-text" style="font-size:48rpx;">{{nameChar}}</text>
+      </view>
+      <view wx:else class="lock-icon" style="width:120rpx;height:120rpx;font-size:48rpx;">
+        <text>🔒</text>
+      </view>
+
+      <view class="header-info flex-1">
+        <!-- Name + Badges -->
+        <view class="flex items-center flex-wrap mb-sm">
+          <text class="detail-name">{{teacher.name || '未知老师'}}</text>
+          <text wx:if="{{teacher.profile.verified}}" class="badge badge-verified">已认证</text>
+          <text wx:if="{{teacher.isUnlocked}}" class="badge badge-unlocked">已解锁</text>
+        </view>
+
+        <!-- Education -->
+        <view class="text-sm text-gray mb-sm">
+          <text>{{teacher.profile.education || ''}}</text>
+          <text wx:if="{{teacher.profile.education && teacher.profile.degree}}"> · </text>
+          <text>{{teacher.profile.degree || ''}}</text>
+          <text wx:if="{{teacher.isUnlocked && teacher.profile.major}}"> · {{teacher.profile.major}}</text>
+        </view>
+
+        <!-- Meta Row -->
+        <view class="flex items-center flex-wrap gap-sm">
+          <view class="stars" wx:if="{{teacher.profile.ratingAvg}}">
+            <text
+              wx:for="{{[1,2,3,4,5]}}"
+              wx:key="*this"
+              class="star {{item <= ratingRound ? 'active' : ''}}"
+            >★</text>
+            <text class="rating-num">{{teacher.profile.ratingAvg}}</text>
+          </view>
+          <text wx:if="{{teacher.profile.totalOrders}}" class="text-sm text-gray">{{teacher.profile.totalOrders}}次服务</text>
+          <text wx:if="{{teacher.city}}" class="text-sm text-gray">📍{{teacher.city}}</text>
+          <text wx:if="{{rateText}}" class="rate-text">{{rateText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Unlocked: Bio + Contact -->
+  <block wx:if="{{teacher.isUnlocked}}">
+    <!-- Bio -->
+    <view class="card" wx:if="{{teacher.profile.bio}}">
+      <text class="section-title">个人简介</text>
+      <text class="bio-text">{{teacher.profile.bio}}</text>
+    </view>
+
+    <!-- Contact -->
+    <view class="contact-card" wx:if="{{teacher.profile.phone || teacher.profile.wechat}}">
+      <text class="section-title">联系方式</text>
+      <view class="contact-item" wx:if="{{teacher.profile.phone}}">
+        <text class="contact-label">📞 电话</text>
+        <text class="contact-value" selectable>{{teacher.profile.phone}}</text>
+      </view>
+      <view class="contact-item" wx:if="{{teacher.profile.wechat}}">
+        <text class="contact-label">💬 微信</text>
+        <text class="contact-value" selectable>{{teacher.profile.wechat}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- Not Unlocked: Unlock Prompt -->
+  <view wx:if="{{!teacher.isUnlocked}}" class="unlock-card">
+    <view class="unlock-card-inner">
+      <text class="unlock-title">🔓 解锁完整资料</text>
+      <text class="unlock-desc">查看老师的详细简介、联系方式等完整信息</text>
+      <button class="btn btn-primary btn-block" bindtap="handleUnlock" loading="{{unlocking}}">
+        解锁该老师
+      </button>
+      <view class="unlock-footer" bindtap="goPackages">
+        <text class="text-sm text-primary">没有解锁次数？购买套餐 →</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Skills Section -->
+  <view class="card" wx:if="{{skillsList.length || serviceTypesList.length || serviceAreasList.length}}">
+    <text class="section-title">技能与服务</text>
+
+    <!-- Skills -->
+    <view wx:if="{{skillsList.length}}" class="mb-md">
+      <text class="sub-label">技能标签</text>
+      <view class="flex flex-wrap">
+        <text wx:for="{{skillsList}}" wx:key="index" class="tag tag-primary">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- Service Types -->
+    <view wx:if="{{serviceTypesList.length}}" class="mb-md">
+      <text class="sub-label">服务方式</text>
+      <view class="flex flex-wrap">
+        <text wx:for="{{serviceTypesList}}" wx:key="index" class="tag tag-success">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- Service Areas -->
+    <view wx:if="{{serviceAreasList.length}}">
+      <text class="sub-label">服务区域</text>
+      <view class="flex flex-wrap">
+        <text wx:for="{{serviceAreasList}}" wx:key="index" class="tag tag-gray">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Reviews Section -->
+  <view class="card" wx:if="{{reviews.length}}">
+    <text class="section-title">用户评价 ({{reviews.length}})</text>
+    <view
+      wx:for="{{reviews}}"
+      wx:key="index"
+      class="review-item {{index < reviews.length - 1 ? 'review-border' : ''}}"
+    >
+      <view class="flex items-center justify-between mb-sm">
+        <view class="stars">
+          <text
+            wx:for="{{[1,2,3,4,5]}}"
+            wx:for-item="s"
+            wx:key="*this"
+            class="star {{s <= item.rating ? 'active' : ''}}"
+          >★</text>
+        </view>
+        <text class="text-sm text-gray">{{item.dateStr}}</text>
+      </view>
+      <text class="review-comment" wx:if="{{item.comment}}">{{item.comment}}</text>
+    </view>
+  </view>
+
+  <!-- Bottom Spacer for Fixed Bar -->
+  <view wx:if="{{teacher.isUnlocked}}" style="height: 120rpx;"></view>
+</view>
+
+<!-- Loading -->
+<view wx:if="{{!loaded}}" class="loading-container" style="min-height:100vh;">
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- Bottom Fixed Bar -->
+<view wx:if="{{loaded && teacher.isUnlocked}}" class="bottom-bar">
+  <button class="btn btn-primary btn-block" bindtap="handleOrder" loading="{{ordering}}">
+    立即预约
+  </button>
+</view>

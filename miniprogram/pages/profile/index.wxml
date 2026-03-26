@@ -1,0 +1,59 @@
+<view class="container">
+  <!-- User Info Card -->
+  <view class="card profile-header">
+    <view class="profile-avatar">
+      <image wx:if="{{user.avatar}}" src="{{user.avatar}}" mode="aspectFill" />
+      <text wx:else class="avatar-initial">{{nameInitial}}</text>
+    </view>
+    <view class="profile-info">
+      <view class="flex items-center gap-sm">
+        <text class="profile-name">{{user.name || '未设置昵称'}}</text>
+        <text class="role-badge role-{{user.role}}">{{roleLabel}}</text>
+      </view>
+      <text wx:if="{{user.phone}}" class="profile-detail">📱 {{user.phone}}</text>
+      <text wx:if="{{user.city}}" class="profile-detail">📍 {{user.city}}</text>
+    </view>
+  </view>
+
+  <!-- Unlock Status Card -->
+  <view class="card unlock-card">
+    <view class="unlock-row">
+      <view class="unlock-item">
+        <text class="unlock-number">{{unlockStatus.totalUnlocked || 0}}</text>
+        <text class="unlock-label">已解锁老师</text>
+      </view>
+      <view class="unlock-divider"></view>
+      <view class="unlock-item">
+        <text class="unlock-number">{{remainingText}}</text>
+        <text class="unlock-label">剩余额度</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Menu List -->
+  <view class="card menu-card">
+    <view class="menu-item" bindtap="goToDemands">
+      <text class="menu-icon">📋</text>
+      <text class="menu-text">我的需求</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToOrders">
+      <text class="menu-icon">📦</text>
+      <text class="menu-text">我的订单</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToUnlockHistory">
+      <text class="menu-icon">🔓</text>
+      <text class="menu-text">解锁记录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item menu-item-last" bindtap="goToPackages">
+      <text class="menu-icon">💎</text>
+      <text class="menu-text">购买套餐</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- Logout Button -->
+  <button class="btn btn-danger btn-block logout-btn" bindtap="handleLogout">退出登录</button>
+</view>

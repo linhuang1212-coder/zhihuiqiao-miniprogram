@@ -1,0 +1,33 @@
+.demand-card {
+  position: relative;
+  transition: transform 0.15s ease;
+}
+
+.demand-card:active {
+  transform: scale(0.985);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1F2937;
+  flex: 1;
+  margin-right: 16rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.budget-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #4F46E5;
+}
+
+.card-footer {
+  padding-top: 16rpx;
+  border-top: 2rpx solid #F3F4F6;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
